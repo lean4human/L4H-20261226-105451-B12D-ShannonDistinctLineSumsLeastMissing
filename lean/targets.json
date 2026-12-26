@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-105451-B12D-ShannonDistinctLineSumsLeastMissing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620",
+      "source": {
+        "revision": "85a88550689432851e8522ce791a471a96400ed6",
+        "path": "README.md",
+        "sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, smallest missing positive value in the finite search.",
+        "prior_credit": "Scott R. Shannon reported the computation in July 2026 and supplied a shorter table. Sudharsan Rajendiran and stjordanis recorded the rule and structural results in Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "Among the first $10^7$ terms, every integer from $1$ through $152$ occurs, and $153$ does not occur.",
+          "title": "The least missing value in the first ten million terms of Shannon’s spiral with distinct line sums",
+          "value": "The least gap measures coverage of an initial interval even when many larger values have already appeared."
+        },
+        "zh": {
+          "statement": "在前 $10^7$ 项中，$1$ 到 $152$ 的每个整数都出现过，而 $153$ 没有出现。",
+          "title": "Shannon 行列和互异螺旋前一千万项中缺少的最小正整数",
+          "value": "即使有许多更大的数已经出现，最小缺失值仍能精确说明从一开始连续出现了哪些数。"
+        }
+      }
+    }
+  }
 }
