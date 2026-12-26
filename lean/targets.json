@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620",
-      "source": {
-        "revision": "85a88550689432851e8522ce791a471a96400ed6",
-        "path": "README.md",
-        "sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, smallest missing positive value in the finite search.",
-        "prior_credit": "Scott R. Shannon reported the computation in July 2026 and supplied a shorter table. Sudharsan Rajendiran and stjordanis recorded the rule and structural results in Open Math Agents."
-      },
       "reading": {
         "en": {
           "statement": "Among the first $10^7$ terms, every integer from $1$ through $152$ occurs, and $153$ does not occur.",
@@ -35,7 +23,43 @@
           "title": "Shannon 行列和互异螺旋前一千万项中缺少的最小正整数",
           "value": "即使有许多更大的数已经出现，最小缺失值仍能精确说明从一开始连续出现了哪些数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first cell is fixed. The last tested cell has index 9999999 in the zero-based sequence. The assertion excludes 153 only inside that prefix. No condition is imposed later.",
+        "correspondence": {
+          "conclusion": "All positive values below 153 appear in the prefix and 153 is absent.",
+          "correspondence": "The first i runs contain at least i steps. Taking exactly i steps locates the next cell. For each trial the two projections list occupied coordinates once each, then add values on those lines including the trial. Absence of duplicates in the combined totals tests all pairs. Requiring the chosen entry to pass and to be no larger than any passing trial fixes each constrained entry from the preceding ones. The seed is exempt from the test.",
+          "definitions": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+          "hypotheses": "Write $a(1)=1$ at the origin of the square grid. Move right, up, left and down cyclically, walking $1,1,2,2,3,3,\\ldots$ cells on successive runs. At each new cell choose the least positive integer for which, after placing it, all occupied row totals and all occupied column totals together are pairwise distinct. Each occupied line contributes one sum of its filled cells. Update both affected totals simultaneously. Entries may repeat. The test begins with $a(2)$.",
+          "reviewer": "site-review-patWLNcIkYDg_FybLlx3BOgbpvCTpHG4EYzrsknuvxw",
+          "scope": "The first cell is fixed. The last tested cell has index 9999999 in the zero-based sequence. The assertion excludes 153 only inside that prefix. No condition is imposed later.",
+          "source_statement": "Among the first $10^7$ terms, every integer from $1$ through $152$ occurs, and $153$ does not occur."
+        },
+        "dependencies": "Natural and integer arithmetic, lists, sums, coordinate projections, equality and order.",
+        "domains": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+        "evidence": {
+          "audit_sha256": "36db1b5198f146636635e5abc7179edb37c4eb402861558d0da7d5514d92f22d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fdc7d33e83809eb3159bc8fccbbef086b07b0dad9780deace3251dcde191cc2b"
+        },
+        "nonvacuity": "The first three entries are one, two and two. The unconditional prefix invariants of stjordanis ensure an admissible continuation at every stage. Existence is explicit in the statement.",
+        "preparer": "site-publication-85a88550689432851e8522ce791a471a96400ed6",
+        "reviewer": "site-review-patWLNcIkYDg_FybLlx3BOgbpvCTpHG4EYzrsknuvxw",
+        "source_sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac",
+        "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, smallest missing positive value in the finite search.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon reported the computation in July 2026 and supplied a shorter table. Sudharsan Rajendiran and stjordanis recorded the rule and structural results in Open Math Agents.",
+        "revision": "85a88550689432851e8522ce791a471a96400ed6",
+        "sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac"
+      },
+      "state": "ready",
+      "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620"
     }
   }
 }
