@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1",
+      "id": "seed",
+      "lean_fragment": "a 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on a square spiral",
+      "id": "walk",
+      "lean_fragment": "(steps.take i).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "turn",
+      "lean_fragment": "List.replicate (k / 2 + 1) d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each row and column",
+      "id": "lines",
+      "lean_fragment": "(cells.map line).dedup.map",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of the numbers",
+      "id": "sum",
+      "lean_fragment": "((cells.filter fun i => line i == h).map a).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each row",
+      "id": "row",
+      "lean_fragment": "shannonTotals Prod.snd b (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "column is distinct",
+      "id": "column",
+      "lean_fragment": "shannonTotals Prod.fst b (i + 1)).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "resulting sums",
+      "id": "new",
+      "lean_fragment": "if j = i then m else a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive number",
+      "id": "positive",
+      "lean_fragment": "0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive number",
+      "id": "least",
+      "lean_fragment": "shannonFits a i (a i) ∧ ∀ m : ℕ, shannonFits a i m → a i ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n > 1",
+      "id": "step",
+      "lean_fragment": "0 < i → i < 10000000 → shannonStep a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first ten million terms",
+      "id": "bound",
+      "lean_fragment": "i < 10000000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "lowest number not to appear is 153",
+      "id": "initial",
+      "lean_fragment": "∀ m : ℕ, 0 < m → m < 153 → ∃ i : ℕ, i < 10000000 ∧ a i = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not to appear is 153",
+      "id": "absent",
+      "lean_fragment": "∀ i : ℕ, i < 10000000 → a i ≠ 153",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-85a88550689432851e8522ce791a471a96400ed6",
+  "reading": {
+    "en": {
+      "contribution": "The least gap measures coverage of an initial interval even when many larger values have already appeared.",
+      "credit": "Scott R. Shannon reported the computation in July 2026 and supplied a shorter table. Sudharsan Rajendiran and stjordanis recorded the rule and structural results in Open Math Agents.",
+      "motivation": "A new cell may repeat a value used earlier. How long an initial interval of positive integers is represented in the finite search?",
+      "statement": "Among the first $10^7$ terms, every integer from $1$ through $152$ occurs, and $153$ does not occur.",
+      "title": "The least missing value in the first ten million terms of Shannon’s spiral with distinct line sums"
+    },
+    "zh": {
+      "contribution": "即使有许多更大的数已经出现，最小缺失值仍能精确说明从一开始连续出现了哪些数。",
+      "credit": "Scott R. Shannon 于 2026 年 7 月报告计算结果，并提供了较短的数表。Sudharsan Rajendiran 和 stjordanis 在 Open Math Agents 中分别给出了规则的描述和相关结构性质。",
+      "motivation": "新的一格可以填入出现过的数。有限搜索覆盖了从一开始的多长一段正整数？",
+      "statement": "在前 $10^7$ 项中，$1$ 到 $152$ 的每个整数都出现过，而 $153$ 没有出现。",
+      "title": "Shannon 行列和互异螺旋前一千万项中缺少的最小正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-105451-B12D-ShannonDistinctLineSumsLeastMissing",
+  "review_scope": {
+    "boundary_cases": "The first cell is fixed. The last tested cell has index 9999999 in the zero-based sequence. The assertion excludes 153 only inside that prefix. No condition is imposed later.",
+    "correspondence": {
+      "conclusion": "All positive values below 153 appear in the prefix and 153 is absent.",
+      "correspondence": "The first i runs contain at least i steps. Taking exactly i steps locates the next cell. For each trial the two projections list occupied coordinates once each, then add values on those lines including the trial. Absence of duplicates in the combined totals tests all pairs. Requiring the chosen entry to pass and to be no larger than any passing trial fixes each constrained entry from the preceding ones. The seed is exempt from the test.",
+      "definitions": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+      "hypotheses": "Write $a(1)=1$ at the origin of the square grid. Move right, up, left and down cyclically, walking $1,1,2,2,3,3,\\ldots$ cells on successive runs. At each new cell choose the least positive integer for which, after placing it, all occupied row totals and all occupied column totals together are pairwise distinct. Each occupied line contributes one sum of its filled cells. Update both affected totals simultaneously. Entries may repeat. The test begins with $a(2)$.",
+      "reviewer": "site-review-patWLNcIkYDg_FybLlx3BOgbpvCTpHG4EYzrsknuvxw",
+      "scope": "The first cell is fixed. The last tested cell has index 9999999 in the zero-based sequence. The assertion excludes 153 only inside that prefix. No condition is imposed later.",
+      "source_statement": "Among the first $10^7$ terms, every integer from $1$ through $152$ occurs, and $153$ does not occur."
+    },
+    "dependencies": "Natural and integer arithmetic, lists, sums, coordinate projections, equality and order.",
+    "domains": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+    "nonvacuity": "The first three entries are one, two and two. The unconditional prefix invariants of stjordanis ensure an admissible continuation at every stage. Existence is explicit in the statement.",
+    "preparer": "site-publication-85a88550689432851e8522ce791a471a96400ed6",
+    "reviewer": "site-review-patWLNcIkYDg_FybLlx3BOgbpvCTpHG4EYzrsknuvxw",
+    "source_sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac",
+    "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, smallest missing positive value in the finite search.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon reported the computation in July 2026 and supplied a shorter table. Sudharsan Rajendiran and stjordanis recorded the rule and structural results in Open Math Agents.",
+    "revision": "85a88550689432851e8522ce791a471a96400ed6",
+    "sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac"
+  },
+  "source_digest": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac",
+  "sources": {
+    "README.md": {
+      "sha256": "3d7290560f367955ad0441be8d3a860d720806b6c19403e83bfa1a158c0465ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Dedup\nimport Mathlib.Algebra.BigOperators.Group.List.Defs\nimport Mathlib.Algebra.Group.Prod\nimport Mathlib.Algebra.Group.Int.Defs\n\ndef shannonCell (i : ℕ) : ℤ × ℤ :=\n  let steps := (List.range i).flatMap fun k =>\n    let d : ℤ × ℤ := match k % 4 with\n      | 0 => (1, 0)\n      | 1 => (0, 1)\n      | 2 => (-1, 0)\n      | _ => (0, -1)\n    List.replicate (k / 2 + 1) d\n  (steps.take i).sum\n\ndef shannonTotals (coord : (ℤ × ℤ) → ℤ) (a : ℕ → ℕ) (n : ℕ) : List ℕ :=\n  let line := fun i => coord (shannonCell i)\n  let cells := List.range n\n  (cells.map line).dedup.map fun h =>\n    ((cells.filter fun i => line i == h).map a).sum\n\ndef shannonFits (a : ℕ → ℕ) (i m : ℕ) : Prop :=\n  let b := fun j => if j = i then m else a j\n  0 < m ∧ (shannonTotals Prod.snd b (i + 1) ++\n    shannonTotals Prod.fst b (i + 1)).Nodup\n\ndef shannonStep (a : ℕ → ℕ) (i : ℕ) : Prop :=\n  shannonFits a i (a i) ∧ ∀ m : ℕ, shannonFits a i m → a i ≤ m\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 0 = 1 ∧\n    (∀ i : ℕ, 0 < i → i < 10000000 → shannonStep a i) ∧\n    (∀ m : ℕ, 0 < m → m < 153 → ∃ i : ℕ, i < 10000000 ∧ a i = m) ∧\n    ∀ i : ℕ, i < 10000000 → a i ≠ 153\n",
+    "state": "preparing",
+    "target_digest": "7f763c8e1c2aebec281a5c979ee16207c5ec0f2fca05d30b9adf855b728b9620"
+  },
+  "target_id": "proposition"
+}
